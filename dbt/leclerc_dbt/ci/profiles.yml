@@ -1,35 +1,13 @@
 leclerc_dbt:
   outputs:
     ci:
-      catalog: "{{ env_var('DATABRICKS_CATALOG') }}"
-      host: "{{ env_var('DATABRICKS_HOST') }}"
-      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
       schema: CI_PR
       threads: 4
-      token: "{{ env_var('DATABRICKS_TOKEN') }}"
-      type: databricks
-    dev:
-      catalog: "{{ env_var('DATABRICKS_CATALOG') }}"
-      host: "{{ env_var('DATABRICKS_HOST') }}"
-      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
-      schema: dev
-      threads: 4
-      token: "{{ env_var('DATABRICKS_TOKEN') }}"
-      type: databricks
-    staging:
-      catalog: "{{ env_var('DATABRICKS_CATALOG') }}"
-      host: "{{ env_var('DATABRICKS_HOST') }}"
-      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
-      schema: staging
-      threads: 4
-      token: "{{ env_var('DATABRICKS_TOKEN') }}"
-      type: databricks
-    prod:
-      catalog: "{{ env_var('DATABRICKS_CATALOG') }}"
-      host: "{{ env_var('DATABRICKS_HOST') }}"
-      http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
-      schema: prod
-      threads: 4
-      token: "{{ env_var('DATABRICKS_TOKEN') }}"
-      type: databricks
-  target: dev
+      type: snowflake
+      user: "{{ env_var('SNOWFLAKE_DBT_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_DBT_PASSWORD') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+  target: ci
