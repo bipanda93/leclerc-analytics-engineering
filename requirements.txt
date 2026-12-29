@@ -9,7 +9,7 @@ airbyte-cdk             # framework pour les connecteurs custom OFF / data.gouv.
 snowflake-connector-python   # chargement direct vers Bronze (scripts hors Airbyte)
 
 # Transformation
-dbt-snowflake           # installe dbt-core + l'adaptateur Snowflake
+dbt-databricks~=1.12.0  # installe dbt-core + l'adaptateur Databricks
 
 # ML
 xgboost                 # modèle promos
