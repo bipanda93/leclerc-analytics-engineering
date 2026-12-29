@@ -9,13 +9,15 @@ jobs:
   dbt-parse:
     runs-on: ubuntu-24.04
 
-    # dbt parse ne se connecte jamais à Databricks :
+    # dbt parse ne se connecte jamais à Snowflake :
     # le profil a seulement besoin que chaque env_var ait une valeur.
     env:
-      DATABRICKS_HOST: dummy
-      DATABRICKS_HTTP_PATH: dummy
-      DATABRICKS_TOKEN: dummy
-      DATABRICKS_CATALOG: dummy
+      SNOWFLAKE_ACCOUNT: dummy
+      SNOWFLAKE_DBT_USER: dummy
+      SNOWFLAKE_DBT_PASSWORD: dummy
+      SNOWFLAKE_ROLE: dummy
+      SNOWFLAKE_WAREHOUSE: dummy
+      SNOWFLAKE_DATABASE: dummy
 
     defaults:
       run:
@@ -31,13 +33,14 @@ jobs:
           python-version: "3.12"
 
       - name: Installer dbt
-        run: pip install "dbt-databricks~=1.12.0"
+        run: pip install "dbt-snowflake~=1.12.0"
 
       - name: Valider le projet dbt (sans connexion)
         run: dbt parse --target ci --profiles-dir ci
 
-      # Les étapes de connexion et de build nécessitent un workspace Databricks
-      # et des identifiants configurés dans les secrets GitHub :
+      # Étapes désactivées depuis la fin de l'essai Snowflake (20/10/2026).
+      # Avec un compte Snowflake actif, remettre les secrets dans env
+      # et réactiver ces deux étapes :
       #
       # - name: Vérifier la connexion
       #   run: dbt debug --target ci --profiles-dir ci
