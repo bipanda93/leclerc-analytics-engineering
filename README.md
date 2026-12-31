@@ -1,5 +1,7 @@
 # Leclerc Analytics Engineering
 
+> Migration vers Databricks en cours. La version 1 terminée, sur Snowflake, est disponible sur la branche main et le tag v1.0-snowflake.
+
 [![dbt CI](https://github.com/bipanda93/leclerc-analytics-engineering/actions/workflows/dbt-ci.yml/badge.svg)](https://github.com/bipanda93/leclerc-analytics-engineering/actions/workflows/dbt-ci.yml)
 [![Airflow CI](https://github.com/bipanda93/leclerc-analytics-engineering/actions/workflows/airflow-ci.yml/badge.svg)](https://github.com/bipanda93/leclerc-analytics-engineering/actions/workflows/airflow-ci.yml)
 
